@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: libreria
+  datasource:
+    url: jdbc:postgresql://localhost:5432/libreria
+    username: libreria_postgres
+    password: libreria_postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database: postgresql
+    show-sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+    schemas:
+      - public
+    table: flyway_schema_history
+    group: true
+    clean-on-validation-error: true
+    init-sqls:
+      - "SET SCHEMA 'public'"
+
+# Configuración de SpringDoc OpenAPI (Swagger)
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+    doc-expansion: none

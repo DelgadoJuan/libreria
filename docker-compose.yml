@@ -1,0 +1,24 @@
+services:
+  postgres:
+    container_name: libreria-postgres
+    image: postgres:latest
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: libreria_postgres
+      POSTGRES_PASSWORD: libreria_postgres
+      POSTGRES_DB: libreria
+      TZ: America/Buenos_Aires
+      PGTZ: America/Buenos_Aires
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
